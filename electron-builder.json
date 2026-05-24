@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.claudecodegui.app",
+  "productName": "Claude Code GUI",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "assets/icons/icon.png"
+  },
+  "mac": {
+    "target": "dmg",
+    "icon": "assets/icons/icon.png"
+  },
+  "linux": {
+    "target": "AppImage",
+    "icon": "assets/icons/icon.png"
+  }
+}

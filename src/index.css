@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #212529;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dee2e6;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #adb5bd;
+  }
+}
+
+@layer components {
+  /* xterm.js 终端容器 — 强制左对齐，禁止 flex 居中干扰 */
+  .xterm {
+    text-align: left;
+    padding: 4px 8px;
+  }
+  .xterm-viewport {
+    text-align: left;
+  }
+  .xterm-screen {
+    text-align: left;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-glass rounded-card;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm font-medium
+           text-[#6C757D] hover:bg-surface-hover hover:text-[#212529]
+           transition-all duration-150 cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary-50 text-primary-500 hover:text-primary-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           bg-primary-500 text-white text-sm font-semibold rounded-[10px]
+           hover:bg-primary-600 active:scale-[0.98]
+           transition-all duration-150 shadow-sm;
+  }
+}
